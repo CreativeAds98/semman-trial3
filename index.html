@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semman - The Native Store</title>
+    <style>
+        /* --- RESET & FONTS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #FDFBF7;
+            color: #4a3b2a;
+            line-height: 1.6;
+        }
+
+        /* --- UTILITIES --- */
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header.top-header { 
+            text-align: center; 
+            padding: 5px 0; 
+            background-color: #FDFBF7; 
+        }
+
+        .header-logo-container {
+            display: flex;
+            justify-content: center;
+            padding: 0; 
+        }
+
+        .site-logo {
+            max-width: 160px; 
+            height: auto;
+            display: block;
+        }
+
+        /* --- WOOD TEXTURE NAVBAR --- */
+        nav.wood-nav {
+            background-color: #6d4c33;
+            background-image: repeating-linear-gradient(90deg, transparent 0, transparent 1px, rgba(0,0,0,0.1) 1px, rgba(0,0,0,0.05) 4px);
+            border-top: 2px solid #5a3d2b; border-bottom: 2px solid #5a3d2b;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); color: #e8dcc5;
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 1.1rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: #fff; }
+        .nav-actions { display: flex; gap: 15px; align-items: center; }
+        .search-box input { padding: 6px 10px; border-radius: 4px; border: none; width: 200px; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative; height: 500px;
+            background-image: url('assets/HERO-2.png'); 
+            background-color: #333;
+            background-size: cover; 
+            background-position: center;
+            display: flex; align-items: center; justify-content: flex-start;
+        }
+        .hero-overlay { background: rgba(0,0,0,0.4); position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+        .hero-content { position: relative; z-index: 2; color: #fff; margin-left: 10%; max-width: 600px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+        .hero-content h1 { font-size: 3rem; line-height: 1.2; font-weight: normal; }
+
+        /* --- ABOUT US SECTION --- */
+        .about-section { padding: 80px 0; background-color: #fff; border-bottom: 1px solid #e8dcc5; }
+        .about-inner { display: flex; align-items: center; gap: 50px; }
+        
+        .about-image { flex: 1; position: relative; }
+        .about-image img { 
+            width: 100%; 
+            border-radius: 8px; 
+            box-shadow: 10px 10px 0 #e8dcc5; 
+            border: 1px solid #6d4c33;
+        }
+        
+        .about-content { flex: 1; }
+        .about-content h2 { 
+            font-family: 'Brush Script MT', cursive; 
+            color: #A0522D; 
+            font-size: 3rem; 
+            margin-bottom: 20px; 
+        }
+        .about-content p { font-size: 1.1rem; margin-bottom: 20px; color: #5a3d2b; }
+        .about-features { display: flex; gap: 20px; margin-top: 30px; }
+        .af-item { display: flex; align-items: center; gap: 10px; font-weight: bold; color: #6d4c33; }
+        .af-icon { font-size: 1.5rem; }
+
+        /* --- CATEGORIES --- */
+        .categories { padding: 60px 0; text-align: center; }
+        .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .category-card { display: flex; flex-direction: column; align-items: center; }
+        .cat-image {
+            width: 100%; height: 250px; object-fit: cover;
+            border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin-bottom: -20px; z-index: 1;
+        }
+
+        .brush-btn {
+            background-color: #A0522D; color: white; padding: 15px 40px; font-size: 1.2rem;
+            z-index: 2; position: relative; cursor: pointer; width: 80%;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            box-shadow: 2px 5px 10px rgba(0,0,0,0.3); transition: transform 0.2s;
+        }
+        .brush-btn:hover { transform: scale(1.02); }
+
+        /* --- PRODUCTS --- */
+        .sub-section-container { padding: 40px 0; background-color: #f4efe6; }
+        .section-title { text-align: center; font-size: 2.5rem; color: #6d4c33; margin-bottom: 40px; font-family: 'Brush Script MT', cursive; }
+        .category-group { margin-bottom: 60px; }
+        .group-header { font-size: 1.8rem; color: #A0522D; border-bottom: 2px solid #dccbb1; display: inline-block; padding-bottom: 5px; margin-bottom: 25px; margin-left: 15px; }
+        .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        
+        .product-card {
+            background: #fff; border: 1px solid #e8dcc5; padding: 15px;
+            text-align: center; transition: box-shadow 0.3s; border-radius: 8px;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .product-card:hover { box-shadow: 0 10px 20px rgba(109, 76, 51, 0.15); }
+        .prod-img { width: 100%; height: 200px; object-fit: contain; margin-bottom: 15px; }
+        .prod-title { font-size: 1.1rem; color: #4a3b2a; margin-bottom: 10px; font-weight: bold; min-height: 50px; }
+        .prod-desc { font-size: 0.85rem; color: #666; margin-bottom: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-family: Arial, sans-serif; }
+
+        .btn-small {
+            background-color: #6d4c33; color: #e8dcc5; padding: 8px 20px;
+            font-size: 0.9rem; border: none; cursor: pointer; margin-top: auto;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            transition: 0.2s;
+        }
+        .btn-small:hover { background-color: #A0522D; color: white; }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-section { padding: 80px 0; background-color: #fff; }
+        .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .review-card {
+            background: #FDFBF7;
+            padding: 30px;
+            border: 1px dashed #A0522D;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stars { color: #FFD700; font-size: 1.2rem; margin-bottom: 15px; }
+        .review-text { font-style: italic; color: #555; margin-bottom: 20px; font-size: 1rem; }
+        .review-author { font-weight: bold; color: #6d4c33; font-family: Arial, sans-serif; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #6d4c33;
+            background-image: repeating-linear-gradient(90deg, transparent 0, transparent 1px, rgba(0,0,0,0.1) 1px, rgba(0,0,0,0.05) 4px);
+            padding: 40px 0; color: #e8dcc5; margin-top: 0;
+        }
+
+        .footer-inner { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 30px;}
+        .footer-logo-container { flex-basis: 25%; }
+        .footer-logo-container .site-logo { margin: 0; }
+        .footer-contact h4 { font-size: 1.2rem; border-bottom: 1px solid #A0522D; margin-bottom: 15px; padding-bottom: 5px; color: #fff; }
+        .footer-contact p { margin-bottom: 10px; font-size: 0.95rem; }
+        .footer-contact strong { color: #fff; }
+
+        /* --- MODAL (POPUP) STYLES --- */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; top: 0; width: 100%; height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: #FDFBF7;
+            margin: 5% auto; 
+            padding: 40px; 
+            border: 2px solid #6d4c33;
+            width: 80%; 
+            max-width: 800px;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: flex;
+            gap: 30px;
+        }
+
+        .modal-close {
+            color: #A0522D;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px; right: 20px;
+            cursor: pointer;
+        }
+        .modal-close:hover { color: #000; }
+
+        .modal-img { flex: 1; max-width: 40%; }
+        .modal-img img { width: 100%; border-radius: 8px; object-fit: cover; border: 1px solid #dccbb1; }
+        .modal-details { flex: 1.5; text-align: left; }
+        
+        .modal-title { font-size: 2rem; color: #A0522D; margin-bottom: 15px; font-family: 'Brush Script MT', cursive; }
+        .modal-desc { margin-bottom: 20px; font-size: 1.1rem; color: #555; }
+        
+        .modal-list-title { font-weight: bold; color: #6d4c33; margin-top: 15px; display: block; }
+        .modal-list { list-style-type: disc; margin-left: 20px; color: #555; margin-bottom: 20px; }
+        .modal-price { font-size: 1.5rem; color: #6d4c33; font-weight: bold; display: block; margin-top: 20px; }
+
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+        /* Responsive */
+        @media (max-width: 900px) { 
+            .product-grid, .review-grid { grid-template-columns: repeat(2, 1fr); } 
+            .about-inner { flex-direction: column; }
+            .modal-content { flex-direction: column; margin: 10% auto; width: 90%; }
+            .modal-img { max-width: 100%; height: 200px; }
+            .modal-img img { height: 100%; }
+        }
+        @media (max-width: 600px) { 
+            .product-grid, .category-grid, .review-grid { grid-template-columns: 1fr; }
+            .nav-inner { flex-direction: column; height: auto; padding: 10px; gap: 10px; }
+            .footer-inner { flex-direction: column; text-align: center; }
+            .footer-logo-container .site-logo { margin: 0 auto 20px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="header-logo-container">
+            <img src="assets/eng-logo.png" alt="Semman - The Native Store" class="site-logo">
+        </div>
+    </header>
+
+    <nav class="wood-nav">
+        <div class="container nav-inner">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#footer">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="search-box"><input type="text" placeholder="Search..."></div>
+                <div class="cart-icon">🛒</div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Pure. Traditional. Chemical Free.<br>Experience the Semman Difference.</h1>
+        </div>
+    </section>
+
+    <section class="about-section" id="story">
+        <div class="container about-inner">
+            <div class="about-image">
+                <img src="assets/HERO-2.png" alt="Traditional Farming">
+            </div>
+            <div class="about-content">
+                <h2>Rooted in Tradition</h2>
+                <p>Semman isn't just a store; it is a journey back to our roots. We work directly with native farmers and rural artisans to bring you products that are untouched by chemicals and crafted with love.</p>
+                <p>From the clay of the riverbanks to the spices of the hills, every item tells a story of the earth it came from. We believe in preserving the age-old methods of cold-pressing oils and stone-grinding flours.</p>
+                <div class="about-features">
+                    <div class="af-item"><span class="af-icon">🌿</span> 100% Organic</div>
+                    <div class="af-item"><span class="af-icon">🚜</span> Farm Fresh</div>
+                    <div class="af-item"><span class="af-icon">👐</span> Handmade</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="shop">
+        <div class="container">
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="assets/oilcombo.jpeg" alt="Cold Pressed Oils" class="cat-image">
+                    <div class="brush-btn">Cold Pressed Oils</div>
+                </div>
+                <div class="category-card">
+                    <img src="assets/spicescombo.jpeg" alt="Flours & Spices" class="cat-image">
+                    <div class="brush-btn">Flours & Spices</div>
+                </div>
+                <div class="category-card">
+                    <img src="assets/healthmixcombo.jpeg" alt="Wellness & Care" class="cat-image">
+                    <div class="brush-btn">Wellness & Care</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sub-section-container">
+        <div class="container">
+            <h2 class="section-title">Our Premium Collections</h2>
+
+            <div class="category-group">
+                <h3 class="group-header">Cold Pressed Oils</h3>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="assets/products/coconut-oil.png" class="prod-img" alt="Coconut Oil">
+                        <div class="prod-title">100% Pure Cold Pressed Coconut Oil</div>
+                        <p class="prod-desc">Extracted using traditional wooden cold-press methods without heat or chemicals.</p>
+                        <button class="btn-small" onclick="openProduct('coconut')">View Details</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="assets/products/groundnut-oil.png" class="prod-img" alt="Groundnut Oil">
+                        <div class="prod-title">Traditional Cold Pressed Groundnut Oil</div>
+                        <p class="prod-desc">Extracted from premium groundnuts using age-old techniques.</p>
+                        <button class="btn-small" onclick="openProduct('groundnut')">View Details</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="assets/products/sesamin-oil.png" class="prod-img" alt="Sesame Oil">
+                        <div class="prod-title">Pure Cold Pressed Sesame Oil</div>
+                        <p class="prod-desc">Cold pressed from high-quality sesame seeds (Gingelly Oil).</p>
+                        <button class="btn-small" onclick="openProduct('sesame')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-group">
+                <h3 class="group-header">Traditional Ghee</h3>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="assets/products/buffalo-ghee.png" class="prod-img" alt="Buffalo Ghee">
+                        <div class="prod-title">Premium Buffalo Ghee</div>
+                        <p class="prod-desc">Rich texture and strong aroma. Prepared using traditional methods.</p>
+                        <button class="btn-small" onclick="openProduct('buffalo')">View Details</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="assets/products/cowghee.png" class="prod-img" alt="Cow Ghee">
+                        <div class="prod-title">Pure Cow Ghee (Desi)</div>
+                        <p class="prod-desc">Authentic Ayurvedic Ghee made from high-quality cow milk.</p>
+                        <button class="btn-small" onclick="openProduct('cow')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-group">
+                <h3 class="group-header">Flours & Spices</h3>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="assets/products/coriandel-powder.png" class="prod-img" alt="Coriander Powder">
+                        <div class="prod-title">Fresh Coriander Powder</div>
+                        <p class="prod-desc">Finely ground carefully selected coriander seeds retaining natural aroma.</p>
+                        <button class="btn-small" onclick="openProduct('coriander')">View Details</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="assets/products/rahi-flour.png" class="prod-img" alt="Ragi Flour">
+                        <div class="prod-title">Natural Ragi Flour</div>
+                        <p class="prod-desc">Stone-ground from premium grains. High in calcium and fiber.</p>
+                        <button class="btn-small" onclick="openProduct('ragi')">View Details</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="assets/products/chilli-powder.png" class="prod-img" alt="Chilli Powder">
+                        <div class="prod-title">Pure Red Chilli Powder</div>
+                        <p class="prod-desc">Made from sun-dried red chillies without artificial color.</p>
+                        <button class="btn-small" onclick="openProduct('chilli')">View Details</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="assets/products/gram-flour.png" class="prod-img" alt="Gram Flour">
+                        <div class="prod-title">Premium Gram Flour (Besan)</div>
+                        <p class="prod-desc">Finely milled from quality chickpeas. Rich in protein.</p>
+                        <button class="btn-small" onclick="openProduct('gram')">View Details</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="assets/products/weatflour.png" class="prod-img" alt="Wheat Flour">
+                        <div class="prod-title">Whole Wheat Flour</div>
+                        <p class="prod-desc">Stone-ground retaining natural fiber and nutrients.</p>
+                        <button class="btn-small" onclick="openProduct('wheat')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-group">
+                <h3 class="group-header">Personal Care & Wellness</h3>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="assets/products/pasumanjal.png" class="prod-img" alt="Pasu Manjal">
+                        <div class="prod-title">Pure Pasu Manjal (Wild Turmeric)</div>
+                        <p class="prod-desc">Traditionally used for skincare, rituals, and wellness.</p>
+                        <button class="btn-small" onclick="openProduct('pasumanjal')">View Details</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="assets/products/night-cream.png" class="prod-img" alt="Night Cream">
+                        <div class="prod-title">Herbal Night Cream</div>
+                        <p class="prod-desc">Deep repair & nourishment. Formulated to repair skin overnight.</p>
+                        <button class="btn-small" onclick="openProduct('nightcream')">View Details</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="assets/products/healthmix.png" class="prod-img" alt="Health Mix">
+                        <div class="prod-title">Traditional Health Mix</div>
+                        <p class="prod-desc">Wholesome blend of millets, grains, and nuts. Boosts immunity.</p>
+                        <button class="btn-small" onclick="openProduct('healthmix')">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"I have been using Semman's Cold Pressed Groundnut oil for 3 months now. The aroma reminds me of my grandmother's cooking. Absolutely authentic!"</p>
+                    <p class="review-author">- Lakshmi K.</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The Buffalo Ghee is thick, granular, and smells divine. It’s hard to find such pure quality in the market these days. Highly recommended."</p>
+                    <p class="review-author">- Rajesh Kumar</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"The Herbal Night Cream worked wonders for my dry skin. It's not greasy at all and feels very natural. Thank you Semman for these products."</p>
+                    <p class="review-author">- Anita S.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container footer-inner">
+            <div class="footer-logo-container">
+                <img src="assets/tamil-logo.png" alt="Semman Native Store" class="site-logo">
+            </div>
+            <div>
+                <ul class="nav-links" style="flex-direction: column; gap: 10px;">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#shop">Shop Products</a></li>
+                    <li><a href="#footer">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><strong>Mfg & Mkd By:</strong> Semman Native Store</p>
+                <p><strong>Address:</strong><br>
+                2/193-A, Srinivasa Nagar,<br>
+                Pattanam Pudur, Pattanam (PO),<br>
+                Coimbatore – 641 016</p>
+                <p><strong>Phone:</strong> 99946 43232</p>
+                <p><strong>Email:</strong> semmannnativestore@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-img">
+                <img id="m-img" src="" alt="Product Image">
+            </div>
+            <div class="modal-details">
+                <h2 id="m-title" class="modal-title">Product Name</h2>
+                <p id="m-desc" class="modal-desc">Product description goes here.</p>
+                
+                <span class="modal-list-title">Benefits:</span>
+                <ul id="m-benefits" class="modal-list"></ul>
+                
+                <span class="modal-list-title">Usage:</span>
+                <p id="m-usage" style="color: #555; font-style: italic;"></p>
+                
+                <button class="brush-btn" style="margin-top: 20px;">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Database of Product Details (Hidden Content)
+        const products = {
+            'coconut': {
+                title: "100% Pure Cold Pressed Coconut Oil",
+                img: "assets/products/coconut-oil.png",
+                desc: "Our Cold Pressed Coconut Oil is extracted using traditional wooden cold-press methods without heat or chemicals. This process preserves natural aroma, essential fatty acids, and nutrients. Free from preservatives.",
+                benefits: ["Supports heart health", "Improves digestion", "Strengthens hair & nourishes skin", "Rich in natural antioxidants"],
+                usage: "Cooking, frying, hair oil, skin care, oil pulling"
+            },
+            'groundnut': {
+                title: "Traditional Cold Pressed Groundnut Oil",
+                img: "assets/products/groundnut-oil.png",
+                desc: "Extracted from premium groundnuts using age-old cold press techniques, this oil retains natural taste, aroma, and nutrients. A heart-friendly oil suitable for everyday Indian cooking.",
+                benefits: ["Rich in healthy fats", "Enhances food taste", "Supports cholesterol balance", "High smoke point"],
+                usage: "Cooking, frying, sautéing"
+            },
+            'sesame': {
+                title: "Pure Cold Pressed Sesame Oil",
+                img: "assets/products/sesamin-oil.png",
+                desc: "Our sesame oil is cold pressed from high-quality sesame seeds, preserving antioxidants and essential nutrients. Widely used in South Indian cooking and traditional wellness practices.",
+                benefits: ["Improves bone & joint health", "Good for digestion", "Supports skin & hair health", "Ideal for oil pulling"],
+                usage: "Cooking, oil pulling, massage, hair care"
+            },
+            'buffalo': {
+                title: "Premium Buffalo Ghee",
+                img: "assets/products/buffalo-ghee.png",
+                desc: "Prepared using traditional methods from pure buffalo milk, this ghee has a rich texture and strong aroma. Ideal for sweets, curries, and deep cooking.",
+                benefits: ["High energy source", "Enhances flavor of dishes", "Long shelf life", "Rich in fat-soluble vitamins"],
+                usage: "Cooking, sweets, frying"
+            },
+            'cow': {
+                title: "Pure Cow Ghee (Desi)",
+                img: "assets/products/cowghee.png",
+                desc: "Made from high-quality cow milk, this ghee follows traditional preparation techniques. Known for its digestive and medicinal benefits in Ayurveda.",
+                benefits: ["Improves digestion", "Boosts immunity", "Supports brain health", "Suitable for daily use"],
+                usage: "Cooking, ayurvedic use, baby food"
+            },
+            'coriander': {
+                title: "Fresh Coriander Powder",
+                img: "assets/products/coriandel-powder.png",
+                desc: "Prepared from carefully selected coriander seeds, finely ground to retain natural aroma and flavor. Enhances taste and digestion.",
+                benefits: ["Improves digestion", "Enhances flavor", "Natural detox properties"],
+                usage: "Curries, gravies, spice blends"
+            },
+            'ragi': {
+                title: "Natural Ragi Flour",
+                img: "assets/products/rahi-flour.png",
+                desc: "Stone-ground from premium ragi grains, this flour retains essential nutrients. Ideal for health-conscious families and traditional diets.",
+                benefits: ["High in calcium", "Good for diabetics", "Supports weight management", "Strengthens bones"],
+                usage: "Ragi dosa, porridge, roti"
+            },
+            'chilli': {
+                title: "Pure Red Chilli Powder",
+                img: "assets/products/chilli-powder.png",
+                desc: "Made from sun-dried red chillies, ground without artificial color or additives. Delivers rich color and authentic spice.",
+                benefits: ["Enhances taste", "Natural metabolism booster", "No artificial colors"],
+                usage: "Curries, marinades, masala"
+            },
+            'gram': {
+                title: "Premium Gram Flour (Besan)",
+                img: "assets/products/gram-flour.png",
+                desc: "Finely milled from quality chickpeas, gram flour is rich in protein and ideal for cooking and skincare uses.",
+                benefits: ["High protein", "Gluten free", "Good for skin & hair"],
+                usage: "Snacks, curries, face packs"
+            },
+            'wheat': {
+                title: "Whole Wheat Flour",
+                img: "assets/products/weatflour.png",
+                desc: "Stone-ground wheat flour retaining natural fiber and nutrients, ensuring soft rotis and healthy meals.",
+                benefits: ["Rich in fiber", "Supports digestion", "Energy giving food"],
+                usage: "Chapati, roti, baking"
+            },
+            'pasumanjal': {
+                title: "Pure Pasu Manjal (Wild Turmeric)",
+                img: "assets/products/pasumanjal.png",
+                desc: "Traditionally used for skincare, rituals, and wellness. Known for its antibacterial, antifungal, and healing properties.",
+                benefits: ["Improves skin health", "Natural antiseptic", "Reduces skin infections"],
+                usage: "Face packs, bath powder, rituals"
+            },
+            'nightcream': {
+                title: "Herbal Night Cream",
+                img: "assets/products/night-cream.png",
+                desc: "A gentle herbal night cream formulated to repair skin overnight, improve texture, and restore natural glow.",
+                benefits: ["Repairs skin overnight", "Reduces dryness", "Improves skin tone"],
+                usage: "Apply at night on clean skin"
+            },
+            'healthmix': {
+                title: "Traditional Health Mix",
+                img: "assets/products/healthmix.png",
+                desc: "A wholesome blend of millets, grains, pulses, and nuts designed to support immunity, digestion, and daily energy needs.",
+                benefits: ["Boosts immunity", "Improves digestion", "Rich in vitamins & minerals"],
+                usage: "Mix with hot water or milk"
+            }
+        };
+
+        // Modal Logic
+        const modal = document.getElementById("productModal");
+
+        function openProduct(productKey) {
+            const data = products[productKey];
+            if (!data) return;
+
+            document.getElementById("m-title").innerText = data.title;
+            document.getElementById("m-img").src = data.img;
+            document.getElementById("m-desc").innerText = data.desc;
+            document.getElementById("m-usage").innerText = data.usage;
+
+            // Populate benefits list
+            const list = document.getElementById("m-benefits");
+            list.innerHTML = ""; // clear old list
+            data.benefits.forEach(item => {
+                let li = document.createElement("li");
+                li.innerText = item;
+                list.appendChild(li);
+            });
+
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Close if clicked outside
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
